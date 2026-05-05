@@ -1,0 +1,1644 @@
+import { useState, useEffect, useRef } from "react";
+
+// ===================== ICONS =====================
+const Icon = ({ name, size = 20, color = "currentColor" }) => {
+  const icons = {
+    home: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
+    users: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>,
+    savings: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>,
+    loan: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>,
+    report: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>,
+    shu: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+    arisan: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
+    game: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M7 12h.01"/><path d="M17 12h.01"/><path d="M12 8v8"/></svg>,
+    forum: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>,
+    asset: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>,
+    business: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>,
+    plus: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>,
+    edit: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>,
+    trash: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>,
+    download: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>,
+    share: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>,
+    chart: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>,
+    bell: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>,
+    search: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
+    card: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>,
+    whatsapp: <svg width={size} height={size} viewBox="0 0 24 24" fill={color}><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>,
+    gdrive: <svg width={size} height={size} viewBox="0 0 24 24" fill={color}><path d="M4.433 22.396l2.693-4.664H22l-2.694 4.664H4.433zm1.346-4.664L2 22.396 7.726 12.53l3.347 5.202H5.779zm6.234-10.4L8.667 12.53 5.32 7.333h6.693l3.347 5.197H12.013zM22 17.732H8.667L6 12.53 12.667 1.6h2.666L22 12.53v5.202z"/></svg>,
+    menu: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>,
+    close: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
+    family: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4a2 2 0 012-2h2a2 2 0 012 2v4"/></svg>,
+    trophy: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><polyline points="8 5 8 3 16 3 16 5"/><line x1="12" y1="15" x2="12" y2="17"/><path d="M8 5H4a2 2 0 000 4h.5"/><path d="M16 5h4a2 2 0 010 4h-.5"/><path d="M7 15l1.5-5h7L17 15a5 5 0 01-10 0z"/><rect x="8" y="17" width="8" height="4" rx="1"/></svg>,
+    check: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>,
+    info: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>,
+    back: <svg width={size} height={size} fill="none" stroke={color} strokeWidth="2" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>,
+  };
+  return icons[name] || null;
+};
+
+// ===================== DATA STORE =====================
+const initData = {
+  members: [
+    {
+      id: "KK001", name: "Budi Santoso", kkNumber: "3201234567890001",
+      phone: "081234567890", address: "Jl. Mawar No.1, Renco", joinDate: "2022-01-01",
+      role: "Ketua", photo: null,
+      family: [
+        { id: "F001", name: "Siti Rahma", relation: "Istri", phone: "081234567891", dob: "1985-05-10" },
+        { id: "F002", name: "Andi Santoso", relation: "Anak", phone: "", dob: "2010-03-15" },
+      ]
+    },
+    {
+      id: "KK002", name: "Ahmad Fauzi", kkNumber: "3201234567890002",
+      phone: "082345678901", address: "Jl. Melati No.2, Renco", joinDate: "2022-02-01",
+      role: "Bendahara", photo: null,
+      family: [
+        { id: "F003", name: "Nur Hidayah", relation: "Istri", phone: "082345678902", dob: "1988-07-20" },
+      ]
+    },
+    {
+      id: "KK003", name: "Dewi Lestari", kkNumber: "3201234567890003",
+      phone: "083456789012", address: "Jl. Kenanga No.3, Renco", joinDate: "2022-03-01",
+      role: "Anggota", photo: null,
+      family: []
+    },
+  ],
+  savings: [
+    { id: "S001", memberId: "KK001", type: "pokok", amount: 500000, date: "2022-01-01", note: "Simpanan Pokok" },
+    { id: "S002", memberId: "KK001", type: "wajib", amount: 100000, date: "2024-01-01", note: "Jan 2024" },
+    { id: "S003", memberId: "KK001", type: "wajib", amount: 100000, date: "2024-02-01", note: "Feb 2024" },
+    { id: "S004", memberId: "KK001", type: "sukarela", amount: 250000, date: "2024-03-01", note: "Tabungan" },
+    { id: "S005", memberId: "KK002", type: "pokok", amount: 500000, date: "2022-02-01", note: "Simpanan Pokok" },
+    { id: "S006", memberId: "KK002", type: "wajib", amount: 100000, date: "2024-01-01", note: "Jan 2024" },
+    { id: "S007", memberId: "KK003", type: "pokok", amount: 500000, date: "2022-03-01", note: "Simpanan Pokok" },
+    { id: "S008", memberId: "KK003", type: "wajib", amount: 100000, date: "2024-01-01", note: "Jan 2024" },
+  ],
+  loans: [
+    { id: "L001", memberId: "KK001", amount: 2000000, interest: 2, tenor: 12, startDate: "2024-01-01", status: "aktif", purpose: "Modal Usaha", installments: [
+      { month: 1, amount: 183333, paid: true, date: "2024-02-01" },
+      { month: 2, amount: 183333, paid: true, date: "2024-03-01" },
+    ]},
+    { id: "L002", memberId: "KK002", amount: 1500000, interest: 2, tenor: 6, startDate: "2024-02-01", status: "aktif", purpose: "Pendidikan", installments: [
+      { month: 1, amount: 260000, paid: true, date: "2024-03-01" },
+    ]},
+  ],
+  arisan: [
+    { id: "AR001", name: "Arisan Bulanan 2024", totalMembers: 3, amount: 300000, period: "bulanan", startDate: "2024-01-01", winners: [
+      { round: 1, memberId: "KK002", date: "2024-01-15" },
+      { round: 2, memberId: "KK003", date: "2024-02-15" },
+    ]},
+  ],
+  assets: [
+    { id: "AS001", name: "Laptop Koperasi", value: 8000000, date: "2022-01-01", condition: "Baik", category: "Elektronik" },
+    { id: "AS002", name: "Printer", value: 2500000, date: "2022-06-01", condition: "Baik", category: "Elektronik" },
+    { id: "AS003", name: "Meja Kursi", value: 3000000, date: "2022-01-01", condition: "Baik", category: "Furnitur" },
+  ],
+  business: [
+    { id: "BU001", name: "Warung Koperasi", type: "Perdagangan", capital: 5000000, income: 1200000, expense: 800000, date: "2023-01-01", status: "aktif" },
+    { id: "BU002", name: "Simpan Pinjam", type: "Keuangan", capital: 10000000, income: 2500000, expense: 500000, date: "2022-01-01", status: "aktif" },
+  ],
+  forum: [
+    { id: "FO001", author: "KK001", title: "Rapat Tahunan Koperasi", content: "Mohon kehadiran semua anggota untuk rapat tahunan koperasi pada tanggal 20 Mei 2024.", date: "2024-04-01", replies: [
+      { author: "KK002", content: "Siap hadir, terima kasih informasinya.", date: "2024-04-01" },
+      { author: "KK003", content: "Insya Allah hadir.", date: "2024-04-02" },
+    ]},
+    { id: "FO002", author: "KK002", title: "Usul Program Simpan Pinjam Baru", content: "Saya mengusulkan agar batas pinjaman dinaikkan menjadi 5 juta rupiah.", date: "2024-04-05", replies: [] },
+  ],
+};
+
+// ===================== HELPERS =====================
+const fmt = (n) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(n || 0);
+const fmtDate = (d) => d ? new Date(d).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" }) : "-";
+const uid = () => Math.random().toString(36).substr(2, 9).toUpperCase();
+
+// ===================== MAIN APP =====================
+export default function App() {
+  const [data, setData] = useState(initData);
+  const [page, setPage] = useState("dashboard");
+  const [sideOpen, setSideOpen] = useState(false);
+  const [toast, setToast] = useState(null);
+  const [modalContent, setModalContent] = useState(null);
+
+  const showToast = (msg, type = "success") => {
+    setToast({ msg, type });
+    setTimeout(() => setToast(null), 3000);
+  };
+
+  const openModal = (content) => setModalContent(content);
+  const closeModal = () => setModalContent(null);
+
+  const navItems = [
+    { id: "dashboard", label: "Dashboard", icon: "home" },
+    { id: "members", label: "Anggota", icon: "users" },
+    { id: "savings", label: "Simpanan", icon: "savings" },
+    { id: "loans", label: "Pinjaman", icon: "loan" },
+    { id: "arisan", label: "Arisan", icon: "arisan" },
+    { id: "shu", label: "SHU", icon: "shu" },
+    { id: "assets", label: "Aset", icon: "asset" },
+    { id: "business", label: "Usaha", icon: "business" },
+    { id: "reports", label: "Laporan", icon: "report" },
+    { id: "forum", label: "Forum", icon: "forum" },
+    { id: "game", label: "Mini Game", icon: "game" },
+  ];
+
+  const pages = { dashboard: Dashboard, members: Members, savings: Savings, loans: Loans, arisan: Arisan, shu: SHU, assets: Assets, business: Business, reports: Reports, forum: Forum, game: Game };
+  const PageComponent = pages[page] || Dashboard;
+
+  return (
+    <div style={{ fontFamily: "'Nunito', 'Segoe UI', sans-serif", background: "#0f172a", minHeight: "100vh", color: "#f1f5f9", position: "relative", overflow: "hidden" }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: #1e293b; } ::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 4px; }
+        input, select, textarea { outline: none; }
+        button { cursor: pointer; border: none; }
+        .card { background: linear-gradient(135deg, #1e293b 0%, #1a2744 100%); border-radius: 16px; border: 1px solid rgba(56,189,248,0.15); padding: 20px; }
+        .btn { padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 14px; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+        .btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: white; }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(14,165,233,0.4); }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .btn-success { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; }
+        .btn-ghost { background: rgba(255,255,255,0.08); color: #94a3b8; }
+        .input { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #f1f5f9; border-radius: 10px; padding: 10px 14px; width: 100%; font-size: 14px; font-family: 'Nunito', sans-serif; }
+        .input:focus { border-color: #38bdf8; background: rgba(56,189,248,0.08); }
+        .label { font-size: 12px; color: #94a3b8; font-weight: 600; margin-bottom: 6px; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+        .badge-blue { background: rgba(56,189,248,0.2); color: #38bdf8; }
+        .badge-green { background: rgba(34,197,94,0.2); color: #22c55e; }
+        .badge-red { background: rgba(239,68,68,0.2); color: #ef4444; }
+        .badge-yellow { background: rgba(234,179,8,0.2); color: #eab308; }
+        .fade-in { animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.6; } }
+        .slide-in { animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .modal { background: #1e293b; border-radius: 20px; border: 1px solid rgba(56,189,248,0.2); padding: 24px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th { background: rgba(56,189,248,0.1); color: #38bdf8; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 10px 12px; text-align: left; }
+        .table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; color: #cbd5e1; }
+        .table tr:hover td { background: rgba(255,255,255,0.03); }
+        .stat-card { background: linear-gradient(135deg, rgba(14,165,233,0.15), rgba(99,102,241,0.15)); border: 1px solid rgba(56,189,248,0.2); border-radius: 16px; padding: 20px; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; cursor: pointer; transition: all 0.2s; color: #64748b; font-weight: 600; font-size: 14px; }
+        .nav-item:hover { background: rgba(56,189,248,0.1); color: #38bdf8; }
+        .nav-item.active { background: linear-gradient(135deg, rgba(14,165,233,0.25), rgba(99,102,241,0.25)); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
+        .avatar { border-radius: 50%; background: linear-gradient(135deg, #0ea5e9, #6366f1); display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; flex-shrink: 0; }
+        .section-title { font-size: 18px; font-weight: 800; color: #f1f5f9; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .progress-bar { background: rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; height: 8px; }
+        .progress-fill { height: 100%; border-radius: 20px; background: linear-gradient(90deg, #0ea5e9, #6366f1); transition: width 0.5s ease; }
+        .spinner { width: 40px; height: 40px; border: 3px solid rgba(56,189,248,0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        select option { background: #1e293b; }
+      `}</style>
+
+      {/* Background */}
+      <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <div style={{ position: "absolute", top: "-20%", right: "-10%", width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%)" }} />
+        <div style={{ position: "absolute", bottom: "-10%", left: "-10%", width: 350, height: 350, borderRadius: "50%", background: "radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%)" }} />
+      </div>
+
+      {/* Sidebar */}
+      {sideOpen && (
+        <div style={{ position: "fixed", inset: 0, zIndex: 50, display: "flex" }}>
+          <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.6)" }} onClick={() => setSideOpen(false)} />
+          <div className="slide-in" style={{ position: "relative", width: 260, background: "#0f172a", borderRight: "1px solid rgba(56,189,248,0.2)", height: "100vh", overflowY: "auto", padding: "24px 16px", zIndex: 1, display: "flex", flexDirection: "column", gap: 4 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24, padding: "0 8px" }}>
+              <div style={{ width: 44, height: 44, borderRadius: 12, background: "linear-gradient(135deg, #0ea5e9, #6366f1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>ðŸ¤</div>
+              <div>
+                <div style={{ fontSize: 13, fontWeight: 900, color: "#f1f5f9", lineHeight: 1.2 }}>KOPERASI KELUARGA</div>
+                <div style={{ fontSize: 16, fontWeight: 900, color: "#38bdf8" }}>RENCO</div>
+              </div>
+            </div>
+            {navItems.map(item => (
+              <div key={item.id} className={`nav-item ${page === item.id ? "active" : ""}`} onClick={() => { setPage(item.id); setSideOpen(false); }}>
+                <Icon name={item.icon} size={18} color={page === item.id ? "#38bdf8" : "#64748b"} />
+                {item.label}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Header */}
+      <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 40, background: "rgba(15,23,42,0.95)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(56,189,248,0.1)", padding: "0 16px", height: 60, display: "flex", alignItems: "center", gap: 12 }}>
+        <button onClick={() => setSideOpen(true)} className="btn btn-ghost" style={{ padding: "8px", borderRadius: 10 }}>
+          <Icon name="menu" size={22} />
+        </button>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 11, color: "#64748b", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>Koperasi Keluarga</div>
+          <div style={{ fontSize: 16, fontWeight: 900, color: "#38bdf8", letterSpacing: 0.5 }}>RENCO</div>
+        </div>
+        <button className="btn btn-ghost" style={{ padding: "8px", borderRadius: 10, position: "relative" }}>
+          <Icon name="bell" size={20} />
+          <span style={{ position: "absolute", top: 4, right: 4, width: 8, height: 8, borderRadius: "50%", background: "#ef4444" }} />
+        </button>
+      </div>
+
+      {/* Page Content */}
+      <div style={{ paddingTop: 60, paddingBottom: 80, minHeight: "100vh", position: "relative", zIndex: 1 }}>
+        <PageComponent data={data} setData={setData} showToast={showToast} openModal={openModal} closeModal={closeModal} setPage={setPage} />
+      </div>
+
+      {/* Bottom Nav */}
+      <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 40, background: "rgba(15,23,42,0.97)", backdropFilter: "blur(12px)", borderTop: "1px solid rgba(56,189,248,0.1)", padding: "8px 4px 12px", display: "flex", justifyContent: "space-around" }}>
+        {navItems.slice(0, 5).map(item => (
+          <button key={item.id} onClick={() => setPage(item.id)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3, background: "none", padding: "4px 8px", borderRadius: 10, transition: "all 0.2s", color: page === item.id ? "#38bdf8" : "#475569" }}>
+            <Icon name={item.icon} size={20} color={page === item.id ? "#38bdf8" : "#475569"} />
+            <span style={{ fontSize: 9, fontWeight: 700, textTransform: "uppercase" }}>{item.label}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Toast */}
+      {toast && (
+        <div className="fade-in" style={{ position: "fixed", top: 70, left: "50%", transform: "translateX(-50%)", zIndex: 200, background: toast.type === "success" ? "linear-gradient(135deg,#22c55e,#16a34a)" : "linear-gradient(135deg,#ef4444,#dc2626)", padding: "12px 24px", borderRadius: 12, color: "white", fontWeight: 700, fontSize: 14, boxShadow: "0 8px 24px rgba(0,0,0,0.3)", whiteSpace: "nowrap" }}>
+          {toast.msg}
+        </div>
+      )}
+
+      {/* Modal */}
+      {modalContent && (
+        <div className="modal-bg" onClick={closeModal}>
+          <div className="modal fade-in" onClick={e => e.stopPropagation()}>
+            {modalContent}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ===================== DASHBOARD =====================
+function Dashboard({ data, setPage }) {
+  const totalSavings = data.savings.reduce((a, b) => a + b.amount, 0);
+  const totalLoans = data.loans.reduce((a, b) => a + b.amount, 0);
+  const totalAssets = data.assets.reduce((a, b) => a + b.value, 0);
+  const totalBizIncome = data.business.reduce((a, b) => a + (b.income - b.expense), 0);
+  const activeLoans = data.loans.filter(l => l.status === "aktif").length;
+
+  const stats = [
+    { label: "Total Simpanan", value: fmt(totalSavings), icon: "savings", color: "#22c55e", sub: `${data.savings.length} transaksi` },
+    { label: "Total Pinjaman", value: fmt(totalLoans), icon: "loan", color: "#f97316", sub: `${activeLoans} aktif` },
+    { label: "Total Aset", value: fmt(totalAssets), icon: "asset", color: "#a855f7", sub: `${data.assets.length} item` },
+    { label: "Laba Usaha", value: fmt(totalBizIncome), icon: "business", color: "#38bdf8", sub: "bulan ini" },
+  ];
+
+  return (
+    <div style={{ padding: 16 }} className="fade-in">
+      {/* Hero */}
+      <div className="card" style={{ marginBottom: 16, background: "linear-gradient(135deg, #0c1a3a, #1a1040)", border: "1px solid rgba(99,102,241,0.3)", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", top: -30, right: -30, width: 120, height: 120, borderRadius: "50%", background: "rgba(56,189,248,0.08)" }} />
+        <div style={{ position: "absolute", bottom: -20, left: -20, width: 80, height: 80, borderRadius: "50%", background: "rgba(99,102,241,0.1)" }} />
+        <div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>Selamat Datang di</div>
+        <div style={{ fontSize: 22, fontWeight: 900, color: "#f1f5f9", lineHeight: 1.2, marginBottom: 4 }}>ðŸ¤ KOPERASI KELUARGA<br /><span style={{ color: "#38bdf8" }}>RENCO</span></div>
+        <div style={{ fontSize: 12, color: "#64748b", marginTop: 8 }}>Bersama Maju, Bersama Sejahtera</div>
+        <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
+          <div className="badge badge-green">{data.members.length} KK Aktif</div>
+          <div className="badge badge-blue">{new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</div>
+        </div>
+      </div>
+
+      {/* Stats Grid */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
+        {stats.map((s, i) => (
+          <div key={i} className="stat-card">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+              <div>
+                <div style={{ fontSize: 10, color: "#94a3b8", fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 4 }}>{s.label}</div>
+                <div style={{ fontSize: 15, fontWeight: 900, color: s.color }}>{s.value}</div>
+                <div style={{ fontSize: 10, color: "#64748b", marginTop: 2 }}>{s.sub}</div>
+              </div>
+              <div style={{ width: 36, height: 36, borderRadius: 10, background: `${s.color}22`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Icon name={s.icon} size={18} color={s.color} />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Quick Actions */}
+      <div style={{ marginBottom: 16 }}>
+        <div className="section-title"><Icon name="chart" size={18} color="#38bdf8" /> Akses Cepat</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
+          {[
+            { label: "Anggota", icon: "users", page: "members", color: "#0ea5e9" },
+            { label: "Simpanan", icon: "savings", page: "savings", color: "#22c55e" },
+            { label: "Pinjaman", icon: "loan", page: "loans", color: "#f97316" },
+            { label: "Arisan", icon: "arisan", page: "arisan", color: "#a855f7" },
+            { label: "SHU", icon: "shu", page: "shu", color: "#eab308" },
+            { label: "Laporan", icon: "report", page: "reports", color: "#38bdf8" },
+            { label: "Forum", icon: "forum", page: "forum", color: "#ec4899" },
+            { label: "Game", icon: "game", page: "game", color: "#14b8a6" },
+          ].map((q, i) => (
+            <button key={i} onClick={() => setPage(q.page)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: "12px 4px", borderRadius: 12, background: `${q.color}15`, border: `1px solid ${q.color}30`, transition: "all 0.2s" }}
+              onMouseDown={e => e.currentTarget.style.transform = "scale(0.94)"}
+              onMouseUp={e => e.currentTarget.style.transform = "scale(1)"}
+            >
+              <Icon name={q.icon} size={20} color={q.color} />
+              <span style={{ fontSize: 10, fontWeight: 700, color: q.color }}>{q.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Recent Activity */}
+      <div className="card">
+        <div className="section-title"><Icon name="bell" size={18} color="#38bdf8" /> Aktivitas Terbaru</div>
+        {[
+          { text: "Simpanan wajib KK002 bulan Januari", time: "2 jam lalu", type: "savings" },
+          { text: "Cicilan pinjaman KK001 bulan 2", time: "1 hari lalu", type: "loan" },
+          { text: "Anggota baru KK003 terdaftar", time: "3 hari lalu", type: "members" },
+        ].map((a, i) => (
+          <div key={i} style={{ display: "flex", gap: 12, padding: "10px 0", borderBottom: i < 2 ? "1px solid rgba(255,255,255,0.05)" : "none", alignItems: "center" }}>
+            <div style={{ width: 36, height: 36, borderRadius: 10, background: "rgba(56,189,248,0.1)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <Icon name={a.type} size={16} color="#38bdf8" />
+            </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: "#e2e8f0" }}>{a.text}</div>
+              <div style={{ fontSize: 11, color: "#64748b" }}>{a.time}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ===================== MEMBERS =====================
+function Members({ data, setData, showToast, openModal, closeModal }) {
+  const [search, setSearch] = useState("");
+  const [selectedMember, setSelectedMember] = useState(null);
+  const [showForm, setShowForm] = useState(false);
+  const [editMember, setEditMember] = useState(null);
+  const [form, setForm] = useState({ name: "", kkNumber: "", phone: "", address: "", joinDate: "", role: "Anggota" });
+  const [familyForm, setFamilyForm] = useState({ name: "", relation: "", phone: "", dob: "" });
+  const [showFamilyForm, setShowFamilyForm] = useState(false);
+  const [editFamily, setEditFamily] = useState(null);
+
+  const filtered = data.members.filter(m => m.name.toLowerCase().includes(search.toLowerCase()) || m.id.toLowerCase().includes(search.toLowerCase()));
+
+  const handleSaveMember = () => {
+    if (!form.name || !form.kkNumber) return showToast("Nama dan No. KK wajib diisi!", "error");
+    if (editMember) {
+      setData(d => ({ ...d, members: d.members.map(m => m.id === editMember.id ? { ...m, ...form } : m) }));
+      showToast("Data anggota diperbarui!");
+    } else {
+      const newM = { ...form, id: "KK" + String(data.members.length + 1).padStart(3, "0"), photo: null, family: [] };
+      setData(d => ({ ...d, members: [...d.members, newM] }));
+      showToast("Anggota baru ditambahkan!");
+    }
+    setShowForm(false); setEditMember(null); setForm({ name: "", kkNumber: "", phone: "", address: "", joinDate: "", role: "Anggota" });
+  };
+
+  const handleDeleteMember = (id) => {
+    openModal(
+      <div>
+        <div style={{ fontSize: 18, fontWeight: 800, color: "#f1f5f9", marginBottom: 12 }}>âš ï¸ Hapus Anggota?</div>
+        <p style={{ color: "#94a3b8", fontSize: 14, marginBottom: 20 }}>Semua data terkait anggota ini akan ikut terhapus. Tindakan ini tidak bisa dibatalkan.</p>
+        <div style={{ display: "flex", gap: 10 }}>
+          <button className="btn btn-danger" style={{ flex: 1 }} onClick={() => { setData(d => ({ ...d, members: d.members.filter(m => m.id !== id) })); showToast("Anggota dihapus."); closeModal(); setSelectedMember(null); }}>Hapus</button>
+          <button className="btn btn-ghost" style={{ flex: 1 }} onClick={closeModal}>Batal</button>
+        </div>
+      </div>
+    );
+  };
+
+  const handleSaveFamily = (memberId) => {
+    if (!familyForm.name) return showToast("Nama anggota keluarga wajib diisi!", "error");
+    setData(d => ({
+      ...d, members: d.members.map(m => {
+        if (m.id !== memberId) return m;
+        const family = editFamily
+          ? m.family.map(f => f.id === editFamily.id ? { ...f, ...familyForm } : f)
+          : [...m.family, { ...familyForm, id: "F" + uid() }];
+        return { ...m, family };
+      })
+    }));
+    showToast(editFamily ? "Data keluarga diperbarui!" : "Anggota keluarga ditambahkan!");
+    setShowFamilyForm(false); setEditFamily(null); setFamilyForm({ name: "", relation: "", phone: "", dob: "" });
+  };
+
+  const handleDeleteFamily = (memberId, familyId) => {
+    setData(d => ({ ...d, members: d.members.map(m => m.id === memberId ? { ...m, family: m.family.filter(f => f.id !== familyId) } : m) }));
+    showToast("Anggota keluarga dihapus.");
+  };
+
+  const printCard = (m) => {
+    const w = window.open("", "_blank");
+    w.document.write(`<html><head><title>Kartu Anggota</title><style>
+      body{font-family:Arial,sans-serif;padding:0;margin:0;background:#fff;}
+      .card{width:85mm;min-height:54mm;border:2px solid #0ea5e9;border-radius:10px;padding:14px;background:linear-gradient(135deg,#0c1a3a,#1a1040);color:white;font-size:12px;}
+      .hdr{display:flex;align-items:center;gap:8px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:8px;}
+      .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#0ea5e9,#6366f1);display:flex;align-items:center;justify-content:center;font-size:20px;}
+      .title{font-size:10px;font-weight:bold;color:#38bdf8;}
+      .row{display:flex;gap:4px;margin:3px 0;font-size:11px;}
+      .lbl{color:#94a3b8;width:70px;flex-shrink:0;}
+      .val{color:#f1f5f9;font-weight:bold;}
+    </style></head><body>
+      <div class="card">
+        <div class="hdr"><div class="logo">ðŸ¤</div><div><div style="font-size:9px;color:#94a3b8;">KOPERASI KELUARGA</div><div class="title">RENCO</div></div></div>
+        <div class="row"><span class="lbl">No. Anggota</span><span class="val">${m.id}</span></div>
+        <div class="row"><span class="lbl">Nama KK</span><span class="val">${m.name}</span></div>
+        <div class="row"><span class="lbl">No. KK</span><span class="val">${m.kkNumber}</span></div>
+        <div class="row"><span class="lbl">Jabatan</span><span class="val">${m.role}</span></div>
+        <div class="row"><span class="lbl">Bergabung</span><span class="val">${fmtDate(m.joinDate)}</span></div>
+      </div>
+      <script>window.onload=()=>{window.print();window.close();}</script>
+    </body></html>`);
+  };
+
+  if (selectedMember) {
+    const m = data.members.find(x => x.id === selectedMember);
+    if (!m) { setSelectedMember(null); return null; }
+    const mSavings = data.savings.filter(s => s.memberId === m.id);
+    const mLoans = data.loans.filter(l => l.memberId === m.id);
+    const totalSav = mSavings.reduce((a, b) => a + b.amount, 0);
+    const totalLoan = mLoans.reduce((a, b) => a + b.amount, 0);
+
+    return (
+      <div style={{ padding: 16 }} className="fade-in">
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+          <button className="btn btn-ghost" style={{ padding: 8 }} onClick={() => setSelectedMember(null)}><Icon name="back" size={20} /></button>
+          <div style={{ flex: 1, fontSize: 18, fontWeight: 800, color: "#f1f5f9" }}>Detail Anggota</div>
+        </div>
+
+        {/* Member Card */}
+        <div className="card" style={{ marginBottom: 16, background: "linear-gradient(135deg, #0c1a3a, #1a1040)", border: "1px solid rgba(99,102,241,0.3)" }}>
+          <div style={{ display: "flex", gap: 16, alignItems: "center", marginBottom: 16 }}>
+            <div className="avatar" style={{ width: 64, height: 64, fontSize: 24 }}>{m.name.charAt(0)}</div>
+            <div>
+              <div style={{ fontSize: 18, fontWeight: 800, color: "#f1f5f9" }}>{m.name}</div>
+              <div style={{ fontSize: 13, color: "#64748b" }}>{m.id} Â· {m.role}</div>
+              <div className="badge badge-green" style={{ marginTop: 4 }}>Aktif</div>
+            </div>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, fontSize: 13 }}>
+            {[["No. KK", m.kkNumber], ["Telepon", m.phone], ["Bergabung", fmtDate(m.joinDate)], ["Alamat", m.address]].map(([k, v]) => (
+              <div key={k}><div className="label">{k}</div><div style={{ color: "#e2e8f0", fontWeight: 600 }}>{v || "-"}</div></div>
+            ))}
+          </div>
+        </div>
+
+        {/* Finance Summary */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
+          <div className="stat-card"><div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 700, marginBottom: 4 }}>TOTAL SIMPANAN</div><div style={{ fontSize: 16, fontWeight: 900, color: "#22c55e" }}>{fmt(totalSav)}</div></div>
+          <div className="stat-card"><div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 700, marginBottom: 4 }}>TOTAL PINJAMAN</div><div style={{ fontSize: 16, fontWeight: 900, color: "#f97316" }}>{fmt(totalLoan)}</div></div>
+        </div>
+
+        {/* Family Members */}
+        <div className="card" style={{ marginBottom: 16 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+            <div className="section-title" style={{ marginBottom: 0 }}><Icon name="family" size={18} color="#38bdf8" /> Anggota Keluarga</div>
+            <button className="btn btn-primary" style={{ padding: "6px 12px", fontSize: 12 }} onClick={() => { setShowFamilyForm(true); setEditFamily(null); setFamilyForm({ name: "", relation: "", phone: "", dob: "" }); }}>
+              <Icon name="plus" size={14} /> Tambah
+            </button>
+          </div>
+
+          {showFamilyForm && (
+            <div className="card" style={{ marginBottom: 12, background: "rgba(56,189,248,0.06)", border: "1px solid rgba(56,189,248,0.2)" }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: "#38bdf8", marginBottom: 12 }}>{editFamily ? "Edit" : "Tambah"} Anggota Keluarga</div>
+              {[["name", "Nama Lengkap"], ["relation", "Hubungan (Istri/Anak/dll)"], ["phone", "No. Telepon"], ["dob", "Tanggal Lahir"]].map(([k, lbl]) => (
+                <div key={k} style={{ marginBottom: 10 }}>
+                  <label className="label">{lbl}</label>
+                  <input type={k === "dob" ? "date" : "text"} className="input" value={familyForm[k]} onChange={e => setFamilyForm(f => ({ ...f, [k]: e.target.value }))} placeholder={lbl} />
+                </div>
+              ))}
+              <div style={{ display: "flex", gap: 8 }}>
+                <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => handleSaveFamily(m.id)}>Simpan</button>
+                <button className="btn btn-ghost" style={{ flex: 1 }} onClick={() => setShowFamilyForm(false)}>Batal</button>
+              </div>
+            </div>
+          )}
+
+          {m.family.length === 0 && !showFamilyForm && <div style={{ color: "#64748b", fontSize: 13, textAlign: "center", padding: "20px 0" }}>Belum ada anggota keluarga</div>}
+          {m.family.map((f, i) => (
+            <div key={f.id} style={{ display: "flex", gap: 12, padding: "10px 0", borderBottom: i < m.family.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none", alignItems: "center" }}>
+              <div className="avatar" style={{ width: 40, height: 40, fontSize: 16 }}>{f.name.charAt(0)}</div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "#f1f5f9" }}>{f.name}</div>
+                <div style={{ fontSize: 12, color: "#64748b" }}>{f.relation} {f.phone ? "Â· " + f.phone : ""}</div>
+              </div>
+              <button className="btn btn-ghost" style={{ padding: 6 }} onClick={() => { setEditFamily(f); setFamilyForm({ name: f.name, relation: f.relation, phone: f.phone, dob: f.dob }); setShowFamilyForm(true); }}><Icon name="edit" size={14} /></button>
+              <button className="btn btn-danger" style={{ padding: 6 }} onClick={() => handleDeleteFamily(m.id, f.id)}><Icon name="trash" size={14} /></button>
+            </div>
+          ))}
+        </div>
+
+        {/* Actions */}
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => { setEditMember(m); setForm({ name: m.name, kkNumber: m.kkNumber, phone: m.phone, address: m.address, joinDate: m.joinDate, role: m.role }); setShowForm(true); setSelectedMember(null); }}>
+            <span style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}><Icon name="edit" size={14} /> Edit</span>
+          </button>
+          <button className="btn btn-success" style={{ flex: 1 }} onClick={() => printCard(m)}>
+            <span style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}><Icon name="card" size={14} /> Kartu</span>
+          </button>
+          <button className="btn btn-danger" style={{ flex: 1 }} onClick={() => handleDeleteMember(m.id)}>
+            <span style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}><Icon name="trash" size={14} /> Hapus</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ padding: 16 }} className="fade-in">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div className="section-title" style={{ marginBottom: 0 }}><Icon name="users" size={20} color="#38bdf8" /> Data Anggota</div>
+        <button className="btn btn-primary" style={{ padding: "8px 14px", fontSize: 13 }} onClick={() => { setShowForm(true); setEditMember(null); setForm({ name: "", kkNumber: "", phone: "", address: "", joinDate: "", role: "Anggota" }); }}>
+          <span style={{ display: "flex", alignItems: "center", gap: 6 }}><Icon name="plus" size={16} /> Tambah KK</span>
+        </button>
+      </div>
+
+      <div style={{ position: "relative", marginBottom: 16 }}>
+        <input className="input" placeholder="Cari nama atau ID anggota..." value={search} onChange={e => setSearch(e.target.value)} style={{ paddingLeft: 40 }} />
+        <div style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)" }}><Icon name="search" size={16} color="#64748b" /></div>
+      </div>
+
+      {showForm && (
+        <div className="card" style={{ marginBottom: 16, border: "1px solid rgba(56,189,248,0.3)" }}>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#38bdf8", marginBottom: 16 }}>{editMember ? "Edit Anggota" : "Tambah Anggota Baru"}</div>
+          {[["name", "Nama Kepala Keluarga", "text"], ["kkNumber", "Nomor KK", "text"], ["phone", "No. Telepon", "text"], ["address", "Alamat", "text"], ["joinDate", "Tanggal Bergabung", "date"]].map(([k, lbl, t]) => (
+            <div key={k} style={{ marginBottom: 12 }}>
+              <label className="label">{lbl}</label>
+              <input type={t} className="input" value={form[k]} onChange={e => setForm(f => ({ ...f, [k]: e.target.value }))} placeholder={lbl} />
+            </div>
+          ))}
+          <div style={{ marginBottom: 12 }}>
+            <label className="label">Jabatan</label>
+            <select className="input" value={form.role} onChange={e => setForm(f => ({ ...f, role: e.target.value }))}>
+              {["Ketua", "Sekretaris", "Bendahara", "Anggota"].map(r => <option key={r}>{r}</option>)}
+            </select>
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            <button className="btn btn-primary" style={{ flex: 1 }} onClick={handleSaveMember}>Simpan</button>
+            <button className="btn btn-ghost" style={{ flex: 1 }} onClick={() => { setShowForm(false); setEditMember(null); }}>Batal</button>
+          </div>
+        </div>
+      )}
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        {filtered.map(m => {
+          const fam = m.family.length;
+          const totalSav = data.savings.filter(s => s.memberId === m.id).reduce((a, b) => a + b.amount, 0);
+          return (
+            <div key={m.id} className="card" style={{ cursor: "pointer" }} onClick={() => setSelectedMember(m.id)}>
+              <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                <div className="avatar" style={{ width: 50, height: 50, fontSize: 20 }}>{m.name.charAt(0)}</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                    <div>
+                      <div style={{ fontSize: 15, fontWeight: 800, color: "#f1f5f9" }}>{m.name}</div>
+                      <div style={{ fontSize: 12, color: "#64748b" }}>{m.id} Â· {m.role}</div>
+                    </div>
+                    <div className="badge badge-blue">{fmt(totalSav)}</div>
+                  </div>
+                  <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+                    <div className="badge badge-green">
+                      <span style={{ display: "flex", alignItems: "center", gap: 4 }}><Icon name="family" size={10} /> {fam + 1} jiwa</span>
+                    </div>
+                    <div className="badge badge-blue">{m.phone || "â€”"}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+        {filtered.length === 0 && <div style={{ textAlign: "center", color: "#64748b", padding: 40 }}>Tidak ada anggota ditemukan</div>}
+      </div>
+    </div>
+  );
+}
+
+// ===================== SAVINGS =====================
+function Savings({ data, setData, showToast }) {
+  const [form, setForm] = useState({ memberId: "", type: "wajib", amount: "", date: new Date().toISOString().slice(0, 10), note: "" });
+  const [showForm, setShowForm] = useState(false);
+  const [filter, setFilter] = useState("all");
+
+  const types = { pokok: { label: "Pokok", color: "#a855f7" }, wajib: { label: "Wajib", color: "#22c55e" }, sukarela: { label: "Sukarela", color: "#38bdf8" } };
+  const filtered = filter === "all" ? data.savings : data.savings.filter(s => s.type === filter);
+  const total = filtered.reduce((a, b) => a + b.amount, 0);
+
+  const handleSave = () => {
+    if (!form.memberId || !form.amount) return showToast("Lengkapi semua field!", "error");
+    const newS = { id: "S" + uid(), ...form, amount: Number(form.amount) };
+    setData(d => ({ ...d, savings: [...d.savings, newS] }));
+    showToast("Simpanan berhasil dicatat!"); setShowForm(false);
+    setForm({ memberId: "", type: "wajib", amount: "", date: new Date().toISOString().slice(0, 10), note: "" });
+  };
+
+  const sumByType = (t) => data.savings.filter(s => s.type === t).reduce((a, b) => a + b.amount, 0);
+
+  return (
+    <div style={{ padding: 16 }} className="fade-in">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div className="section-title" style={{ marginBottom: 0 }}><Icon name="savings" size={20} color="#38bdf8" /> Simpanan</div>
+        <button className="btn btn-primary" style={{ padding: "8px 14px", fontSize: 13 }} onClick={() => setShowForm(!showForm)}>
+          <span style={{ display: "flex", alignItems: "center", gap: 6 }}><Icon name="plus" size={16} /> Catat</span>
+        </button>
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 16 }}>
+        {Object.entries(types).map(([k, v]) => (
+          <div key={k} className="stat-card" style={{ padding: 14 }}>
+            <div style={{ fontSize: 10, color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>{v.label}</div>
+            <div style={{ fontSize: 14, fontWeight: 900, color: v.color, marginTop: 4 }}>{fmt(sumByType(k))}</div>
+          </div>
+        ))}
+      </div>
+
+      {showForm && (
+        <div className="card" style={{ marginBottom: 16, border: "1px solid rgba(56,189,248,0.3)" }}>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#38bdf8", marginBottom: 16 }}>Catat Simpanan</div>
+          <div style={{ marginBottom: 12 }}>
+            <label className="label">Anggota</label>
+            <select className="input" value={form.memberId} onChange={e => setForm(f => ({ ...f, memberId: e.target.value }))}>
+              <option value="">Pilih Anggota KK</option>
+              {data.members.map(m => <option key={m.id} value={m.id}>{m.name} ({m.id})</option>)}
+            </select>
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <label className="label">Jenis Simpanan</label>
+            <select className="input" value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))}>
+              <option value="pokok">Simpanan Pokok</option>
+              <option value="wajib">Simpanan Wajib</option>
+              <option value="sukarela">Simpanan Sukarela</option>
+            </select>
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <label className="label">Jumlah (Rp)</label>
+            <input type="number" className="input" value={form.amount} onChange={e => setForm(f => ({ ...f, amount: e.target.value }))} placeholder="0" />
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <label className="label">Tanggal</label>
+            <input type="date" className="input" value={form.date} onChange={e => setForm(f => ({ ...f, date: e.target.value }))} />
+          </div>
+          <div style={{ marginBottom: 16 }}>
+            <label className="label">Keterangan</label>
+            <input type="text" className="input" value={form.note} onChange={e => setForm(f => ({ ...f, note: e.target.value }))} placeholder="Keterangan (opsional)" />
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            <button className="btn btn-primary" style={{ flex: 1 }} onClick={handleSave}>Simpan</button>
+            <button className="btn btn-ghost" style={{ flex: 1 }} onClick={() => setShowForm(false)}>Batal</button>
+          </div>
+        </div>
+      )}
+
+      <div style={{ display: "flex", gap: 8, marginBottom: 12, overflowX: "auto", paddingBottom: 4 }}>
+        {[["all", "Semua"], ["pokok", "Pokok"], ["wajib", "Wajib"], ["sukarela", "Sukarela"]].map(([k, lbl]) => (
+          <button key={k} className={`btn ${filter === k ? "btn-primary" : "btn-ghost"}`} style={{ padding: "6px 14px", fontSize: 12, whiteSpace: "nowrap" }} onClick={() => setFilter(k)}>{lbl}</button>
+        ))}
+      </div>
+
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12, padding: "10px 14px", background: "rgba(34,197,94,0.1)", borderRadius: 10, border: "1px solid rgba(34,197,94,0.2)" }}>
+        <span style={{ color: "#94a3b8", fontSize: 13, fontWeight: 600 }}>Total {filter === "all" ? "" : types[filter]?.label}</span>
+        <span style={{ color: "#22c55e", fontWeight: 900, fontSize: 15 }}>{fmt(total)}</span>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {filtered.map(s => {
+          const m = data.members.find(x => x.id === s.memberId);
+          const t = types[s.type];
+          return (
+            <div key={s.id} className="card" style={{ padding: 14 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                  <div className="avatar" style={{ width: 38, height: 38, fontSize: 14 }}>{m?.name?.charAt(0) || "?"}</div>
+                  <div>
+                    <div style={{ fontSize: 14, fontWeight: 700, color: "#f1f5f9" }}>{m?.name || "â€”"}</div>
+                    <div style={{ fontSize: 11, color: "#64748b" }}>{fmtDate(s.date)} Â· {s.note}</div>
+                  </div>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ fontSize: 15, fontWeight: 900, color: t?.color }}>{fmt(s.amount)}</div>
+                  <div className={`badge ${s.type === "pokok" ? "badge-yellow" : s.type === "wajib" ? "badge-green" : "badge-blue"}`}>{t?.label}</div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ===================== LOANS =====================
+function Loans({ data, setData, showToast }) {
+  const [showForm, setShowForm] = useState(false);
+  const [form, setForm] = useState({ memberId: "", amount: "", interest: "2", tenor: "12", startDate: new Date().toISOString().slice(0, 10), purpose: "" });
+  const [selectedLoan, setSelectedLoan] = useState(null);
+
+  const handleSave = () => {
+    if (!form.memberId || !form.amount) return showToast("Lengkapi semua field!", "error");
+    const installmentAmount = Math.ceil((Number(form.amount) * (1 + (Number(form.interest) / 100) * Number(form.tenor) / 12)) / Number(form.tenor));
+    const newL = { id: "L" + uid(), ...form, amount: Number(form.amount), interest: Number(form.interest), tenor: Number(form.tenor), status: "aktif", installments: [] };
+    setData(d => ({ ...d, loans: [...d.loans, newL] }));
+    showToast("Pinjaman berhasil diajukan!"); setShowForm(false);
+    setForm({ memberId: "", amount: "", interest: "2", tenor: "12", startDate: new Date().toISOString().slice(0, 10), purpose: "" });
+  };
+
+  const payInstallment = (loanId, month) => {
+    setData(d => ({ ...d, loans: d.loans.map(l => l.id !== loanId ? l : { ...l, installments: [...l.installments, { month, amount: Math.ceil((l.amount * (1 + l.interest / 100 * l.tenor / 12)) / l.tenor), paid: true, date: new Date().toISOString().slice(0, 10) }] }) }));
+    showToast("Cicilan berhasil dicatat!");
+  };
+
+  return (
+    <div style={{ padding: 16 }} className="fade-in">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div className="section-title" style={{ marginBottom: 0 }}><Icon name="loan" size={20} color="#38bdf8" /> Pinjaman</div>
+        <button className="btn btn-primary" style={{ padding: "8px 14px", fontSize: 13 }} onClick={() => setShowForm(!showForm)}>
+          <span style={{ display: "flex", alignItems: "center", gap: 6 }}><Icon name="plus" size={16} /> Ajukan</span>
+        </button>
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 16 }}>
+        {[
+          { lbl: "Aktif", val: data.loans.filter(l => l.status === "aktif").length, color: "#f97316" },
+          { lbl: "Total", val: fmt(data.loans.reduce((a, b) => a + b.amount, 0)), color: "#38bdf8" },
+          { lbl: "Lunas", val: data.loans.filter(l => l.status === "lunas").length, color: "#22c55e" },
+        ].map((s, i) => (
+          <div key={i} className="stat-card" style={{ padding: 14 }}>
+            <div style={{ fontSize: 10, color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>{s.lbl}</div>
+            <div style={{ fontSize: 15, fontWeight: 900, color: s.color, marginTop: 4 }}>{s.val}</div>
+          </div>
+        ))}
+      </div>
+
+      {showForm && (
+        <div className="card" style={{ marginBottom: 16, border: "1px solid rgba(56,189,248,0.3)" }}>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#38bdf8", marginBottom: 16 }}>Ajukan Pinjaman</div>
+          <div style={{ marginBottom: 12 }}>
+            <label className="label">Anggota</label>
+            <select className="input" value={form.memberId} onChange={e => setForm(f => ({ ...f, memberId: e.target.value }))}>
+              <option value="">Pilih Anggota KK</option>
+              {data.members.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+            </select>
+          </div>
+          {[["amount", "Jumlah Pinjaman (Rp)", "number"], ["interest", "Bunga (%/tahun)", "number"], ["tenor", "Tenor (bulan)", "number"], ["purpose", "Tujuan Pinjaman", "text"]].map(([k, lbl, t]) => (
+            <div key={k} style={{ marginBottom: 12 }}>
+              <label className="label">{lbl}</label>
+              <input type={t} className="input" value={form[k]} onChange={e => setForm(f => ({ ...f, [k]: e.target.value }))} placeholder={lbl} />
+            </div>
+          ))}
+          <div style={{ marginBottom: 16 }}>
+            <label className="label">Tanggal Mulai</label>
+            <input type="date" className="input" value={form.startDate} onChange={e => setForm(f => ({ ...f, startDate: e.target.value }))} />
+          </div>
+          {form.amount && form.tenor && (
+            <div style={{ background: "rgba(249,115,22,0.1)", border: "1px solid rgba(249,115,22,0.2)", borderRadius: 10, padding: 12, marginBottom: 16 }}>
+              <div style={{ fontSize: 12, color: "#94a3b8", marginBottom: 4 }}>Estimasi Cicilan/Bulan</div>
+              <div style={{ fontSize: 20, fontWeight: 900, color: "#f97316" }}>{fmt(Math.ceil((Number(form.amount) * (1 + Number(form.interest) / 100 * Number(form.tenor) / 12)) / Number(form.tenor)))}</div>
+            </div>
+          )}
+          <div style={{ display: "flex", gap: 8 }}>
+            <button className="btn btn-primary" style={{ flex: 1 }} onClick={handleSave}>Ajukan</button>
+            <button className="btn btn-ghost" style={{ flex: 1 }} onClick={() => setShowForm(false)}>Batal</button>
+          </div>
+        </div>
+      )}
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        {data.loans.map(l => {
+          const m = data.members.find(x => x.id === l.memberId);
+          const paidCount = l.installments.filter(i => i.paid).length;
+          const progress = (paidCount / l.tenor) * 100;
+          const installAmt = Math.ceil((l.amount * (1 + l.interest / 100 * l.tenor / 12)) / l.tenor);
+          const nextMonth = paidCount + 1;
+          const isOpen = selectedLoan === l.id;
+
+          return (
+            <div key={l.id} className="card" style={{ cursor: "pointer" }} onClick={() => setSelectedLoan(isOpen ? null : l.id)}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
+                <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                  <div className="avatar" style={{ width: 40, height: 40, fontSize: 16 }}>{m?.name?.charAt(0) || "?"}</div>
+                  <div>
+                    <div style={{ fontSize: 14, fontWeight: 700, color: "#f1f5f9" }}>{m?.name || "â€”"}</div>
+                    <div style={{ fontSize: 11, color: "#64748b" }}>{l.purpose} Â· {l.tenor} bln Â· {l.interest}%</div>
+                  </div>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ fontSize: 16, fontWeight: 900, color: "#f97316" }}>{fmt(l.amount)}</div>
+                  <div className={`badge ${l.status === "aktif" ? "badge-yellow" : "badge-green"}`}>{l.status}</div>
+                </div>
+              </div>
+              <div style={{ marginBottom: 8 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#94a3b8", marginBottom: 4 }}>
+                  <span>Cicilan {paidCount}/{l.tenor}</span>
+                  <span>{Math.round(progress)}%</span>
+                </div>
+                <div className="progress-bar"><div className="progress-fill" style={{ width: `${progress}%` }} /></div>
+              </div>
+              {isOpen && (
+                <div onClick={e => e.stopPropagation()}>
+                  <div style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderTop: "1px solid rgba(255,255,255,0.05)", marginTop: 4 }}>
+                    <span style={{ fontSize: 13, color: "#94a3b8" }}>Cicilan/bulan</span>
+                    <span style={{ fontSize: 14, fontWeight: 700, color: "#38bdf8" }}>{fmt(installAmt)}</span>
+                  </div>
+                  {l.status === "aktif" && paidCount < l.tenor && (
+                    <button className="btn btn-success" style={{ width: "100%", marginTop: 8 }} onClick={() => payInstallment(l.id, nextMonth)}>
+                      Bayar Cicilan Ke-{nextMonth} ({fmt(installAmt)})
+                    </button>
+                  )}
+                  {paidCount >= l.tenor && (
+                    <div style={{ textAlign: "center", padding: 12, color: "#22c55e", fontWeight: 700 }}>âœ… Pinjaman Lunas!</div>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ===================== ARISAN =====================
+function Arisan({ data, setData, showToast }) {
+  const [spinning, setSpinning] = useState(false);
+  const [winner, setWinner] = useState(null);
+  const [spinVal, setSpinVal] = useState(0);
+  const rafRef = useRef(null);
+
+  const ar = data.arisan[0];
+  const eligibleMembers = data.members.filter(m => !ar.winners.find(w => w.memberId === m.id));
+
+  const spin = () => {
+    if (eligibleMembers.length === 0) return showToast("Semua anggota sudah menang!", "error");
+    setSpinning(true); setWinner(null);
+    let speed = 50, angle = 0, decel = 0.98, count = 0;
+    const maxSpin = 200 + Math.random() * 100;
+    const animate = () => {
+      angle += speed;
+      setSpinVal(angle % 360);
+      speed *= decel;
+      count++;
+      if (count >= maxSpin) {
+        const w = eligibleMembers[Math.floor(Math.random() * eligibleMembers.length)];
+        setWinner(w);
+        setSpinning(false);
+        const newWinner = { round: ar.winners.length + 1, memberId: w.id, date: new Date().toISOString().slice(0, 10) };
+        setData(d => ({ ...d, arisan: d.arisan.map((a, i) => i === 0 ? { ...a, winners: [...a.winners, newWinner] } : a) }));
+        showToast(`ðŸŽ‰ Pemenang: ${w.name}!`);
+      } else {
+        rafRef.current = requestAnimationFrame(animate);
+      }
+    };
+    rafRef.current = requestAnimationFrame(animate);
+  };
+
+  const segColors = ["#0ea5e9", "#6366f1", "#a855f7", "#ec4899", "#f97316", "#22c55e", "#eab308"];
+  const segSize = 360 / data.members.length;
+
+  return (
+    <div style={{ padding: 16 }} className="fade-in">
+      <div className="section-title"><Icon name="arisan" size={20} color="#38bdf8" /> Arisan</div>
+
+      <div className="card" style={{ marginBottom: 16, background: "linear-gradient(135deg,#0c1a3a,#1a1040)", border: "1px solid rgba(99,102,241,0.3)" }}>
+        <div style={{ fontSize: 16, fontWeight: 800, color: "#f1f5f9", marginBottom: 4 }}>{ar.name}</div>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <div className="badge badge-blue">Iuran: {fmt(ar.amount)}</div>
+          <div className="badge badge-green">Total: {fmt(ar.amount * data.members.length)}</div>
+          <div className="badge badge-yellow">{eligibleMembers.length} belum menang</div>
+        </div>
+      </div>
+
+      {/* Spin Wheel */}
+      <div className="card" style={{ marginBottom: 16, textAlign: "center" }}>
+        <div style={{ fontSize: 14, fontWeight: 700, color: "#94a3b8", marginBottom: 16 }}>Roda Undian Arisan</div>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 20, position: "relative" }}>
+          <div style={{ position: "relative", width: 220, height: 220 }}>
+            {/* Wheel */}
+            <svg width={220} height={220} style={{ transform: `rotate(${spinVal}deg)`, transition: spinning ? "none" : "transform 0.5s ease" }}>
+              {data.members.map((m, i) => {
+                const startAngle = i * segSize;
+                const endAngle = (i + 1) * segSize;
+                const s = (startAngle * Math.PI) / 180;
+                const e = (endAngle * Math.PI) / 180;
+                const cx = 110, cy = 110, r = 100;
+                const x1 = cx + r * Math.cos(s - Math.PI / 2);
+                const y1 = cy + r * Math.sin(s - Math.PI / 2);
+                const x2 = cx + r * Math.cos(e - Math.PI / 2);
+                const y2 = cy + r * Math.sin(e - Math.PI / 2);
+                const mid = ((startAngle + endAngle) / 2 * Math.PI) / 180;
+                const tx = cx + 65 * Math.cos(mid - Math.PI / 2);
+                const ty = cy + 65 * Math.sin(mid - Math.PI / 2);
+                return (
+                  <g key={m.id}>
+                    <path d={`M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`} fill={segColors[i % segColors.length]} stroke="#0f172a" strokeWidth="2" />
+                    <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize="9" fontWeight="bold" transform={`rotate(${(startAngle + endAngle) / 2}, ${tx}, ${ty})`}>{m.name.split(" ")[0]}</text>
+                  </g>
+                );
+              })}
+              <circle cx={110} cy={110} r={20} fill="#0f172a" stroke="#38bdf8" strokeWidth="3" />
+              <text x="110" y="110" textAnchor="middle" dominantBaseline="middle" fill="#38bdf8" fontSize="16">ðŸŽ¯</text>
+            </svg>
+            {/* Pointer */}
+            <div style={{ position: "absolute", top: -10, left: "50%", transform: "translateX(-50%)", fontSize: 24 }}>â–¼</div>
+          </div>
+        </div>
+
+        {winner && (
+          <div className="fade-in" style={{ background: "linear-gradient(135deg,rgba(34,197,94,0.2),rgba(22,163,74,0.1))", border: "1px solid rgba(34,197,94,0.4)", borderRadius: 12, padding: 16, marginBottom: 16 }}>
+            <div style={{ fontSize: 28 }}>ðŸŽ‰</div>
+            <div style={{ fontSize: 18, fontWeight: 900, color: "#22c55e" }}>{winner.name}</div>
+            <div style={{ fontSize: 13, color: "#94a3b8" }}>Pemenang Ronde {ar.winners.length}</div>
+          </div>
+        )}
+
+        <button className="btn btn-primary" style={{ width: "100%", padding: "14px", fontSize: 16 }} onClick={spin} disabled={spinning}>
+          {spinning ? "ðŸŽ° Berputar..." : "ðŸŽ° PUTAR UNDIAN"}
+        </button>
+      </div>
+
+      {/* Winners History */}
+      <div className="card">
+        <div className="section-title"><Icon name="trophy" size={18} color="#eab308" /> Riwayat Pemenang</div>
+        {ar.winners.length === 0 && <div style={{ textAlign: "center", color: "#64748b", padding: 20 }}>Belum ada pemenang</div>}
+        {ar.winners.map((w, i) => {
+          const m = data.members.find(x => x.id === w.memberId);
+          return (
+            <div key={i} style={{ display: "flex", gap: 12, padding: "10px 0", borderBottom: i < ar.winners.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none", alignItems: "center" }}>
+              <div style={{ width: 30, height: 30, borderRadius: "50%", background: "linear-gradient(135deg,#eab308,#ca8a04)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: 900, fontSize: 13 }}>#{w.round}</div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "#f1f5f9" }}>{m?.name || "â€”"}</div>
+                <div style={{ fontSize: 11, color: "#64748b" }}>{fmtDate(w.date)}</div>
+              </div>
+              <div className="badge badge-yellow">{fmt(ar.amount * data.members.length)}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ===================== SHU =====================
+function SHU({ data }) {
+  const totalSavings = data.savings.reduce((a, b) => a + b.amount, 0);
+  const totalLoanInterest = data.loans.reduce((a, b) => a + (b.amount * b.interest / 100 * b.tenor / 12), 0);
+  const totalBizProfit = data.business.reduce((a, b) => a + (b.income - b.expense), 0);
+  const totalSHU = totalLoanInterest + totalBizProfit;
+  const shuFunds = {
+    "Dana Anggota (40%)": totalSHU * 0.4,
+    "Dana Cadangan (20%)": totalSHU * 0.2,
+    "Dana Pengurus (10%)": totalSHU * 0.1,
+    "Dana Sosial (10%)": totalSHU * 0.1,
+    "Dana Pendidikan (10%)": totalSHU * 0.1,
+    "Dana Pembangunan (10%)": totalSHU * 0.1,
+  };
+
+  const memberSHU = data.members.map(m => {
+    const mSav = data.savings.filter(s => s.memberId === m.id).reduce((a, b) => a + b.amount, 0);
+    const savRatio = totalSavings > 0 ? mSav / totalSavings : 0;
+    const shuBagian = totalSHU * 0.4 * savRatio;
+    return { ...m, totalSav: mSav, savRatio, shuBagian };
+  });
+
+  return (
+    <div style={{ padding: 16 }} className="fade-in">
+      <div className="section-title"><Icon name="shu" size={20} color="#38bdf8" /> Sisa Hasil Usaha (SHU)</div>
+
+      <div className="card" style={{ marginBottom: 16, background: "linear-gradient(135deg,#0c1a3a,#1a1040)", border: "1px solid rgba(234,179,8,0.3)" }}>
+        <div style={{ fontSize: 12, color: "#94a3b8", marginBottom: 4 }}>Total SHU Tahun Ini</div>
+        <div style={{ fontSize: 32, fontWeight: 900, color: "#eab308" }}>{fmt(totalSHU)}</div>
+        <div style={{ display: "flex", gap: 10, marginTop: 10, flexWrap: "wrap" }}>
+          <div className="badge badge-blue">Bunga Pinjaman: {fmt(totalLoanInterest)}</div>
+          <div className="badge badge-green">Laba Usaha: {fmt(totalBizProfit)}</div>
+        </div>
+      </div>
+
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="section-title"><Icon name="chart" size={18} color="#38bdf8" /> Alokasi Dana SHU</div>
+        {Object.entries(shuFunds).map(([k, v], i) => {
+          const pct = totalSHU > 0 ? (v / totalSHU) * 100 : 0;
+          const colors = ["#0ea5e9", "#6366f1", "#a855f7", "#ec4899", "#f97316", "#22c55e"];
+          return (
+            <div key={k} style={{ marginBottom: 14 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
+                <span style={{ fontSize: 13, color: "#94a3b8", fontWeight: 600 }}>{k}</span>
+                <span style={{ fontSize: 14, fontWeight: 900, color: colors[i] }}>{fmt(v)}</span>
+              </div>
+              <div className="progress-bar">
+                <div className="progress-fill" style={{ width: `${pct}%`, background: `linear-gradient(90deg, ${colors[i]}, ${colors[(i + 1) % colors.length]})` }} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="card">
+        <div className="section-title"><Icon name="users" size={18} color="#38bdf8" /> Bagian SHU per Anggota</div>
+        {memberSHU.map((m, i) => (
+          <div key={m.id} style={{ display: "flex", gap: 12, padding: "12px 0", borderBottom: i < memberSHU.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none", alignItems: "center" }}>
+            <div className="avatar" style={{ width: 40, height: 40, fontSize: 16 }}>{m.name.charAt(0)}</div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: "#f1f5f9" }}>{m.name}</div>
+              <div style={{ fontSize: 11, color: "#64748b" }}>Simpanan: {fmt(m.totalSav)} Â· Proporsi: {(m.savRatio * 100).toFixed(1)}%</div>
+              <div className="progress-bar" style={{ marginTop: 6 }}>
+                <div className="progress-fill" style={{ width: `${m.savRatio * 100}%` }} />
+              </div>
+            </div>
+            <div style={{ textAlign: "right" }}>
+              <div style={{ fontSize: 16, fontWeight: 900, color: "#22c55e" }}>{fmt(m.shuBagian)}</div>
+              <div style={{ fontSize: 10, color: "#64748b" }}>bagian SHU</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ===================== ASSETS =====================
+function Assets({ data, setData, showToast }) {
+  const [showForm, setShowForm] = useState(false);
+  const [form, setForm] = useState({ name: "", value: "", date: new Date().toISOString().slice(0, 10), condition: "Baik", category: "Elektronik" });
+
+  const total = data.assets.reduce((a, b) => a + b.value, 0);
+  const cats = [...new Set(data.assets.map(a => a.category))];
+
+  const handleSave = () => {
+    if (!form.name || !form.value) return showToast("Lengkapi semua field!", "error");
+    setData(d => ({ ...d, assets: [...d.assets, { ...form, id: "AS" + uid(), value: Number(form.value) }] }));
+    showToast("Aset ditambahkan!"); setShowForm(false);
+    setForm({ name: "", value: "", date: new Date().toISOString().slice(0, 10), condition: "Baik", category: "Elektronik" });
+  };
+
+  const handleDelete = (id) => {
+    setData(d => ({ ...d, assets: d.assets.filter(a => a.id !== id) }));
+    showToast("Aset dihapus.");
+  };
+
+  return (
+    <div style={{ padding: 16 }} className="fade-in">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div className="section-title" style={{ marginBottom: 0 }}><Icon name="asset" size={20} color="#38bdf8" /> Aset Koperasi</div>
+        <button className="btn btn-primary" style={{ padding: "8px 14px", fontSize: 13 }} onClick={() => setShowForm(!showForm)}>
+          <span style={{ display: "flex", alignItems: "center", gap: 6 }}><Icon name="plus" size={16} /> Tambah</span>
+        </button>
+      </div>
+
+      <div className="stat-card" style={{ marginBottom: 16 }}>
+        <div style={{ fontSize: 12, color: "#94a3b8" }}>Total Nilai Aset</div>
+        <div style={{ fontSize: 28, fontWeight: 900, color: "#a855f7" }}>{fmt(total)}</div>
+        <div style={{ fontSize: 12, color: "#64748b", marginTop: 4 }}>{data.assets.length} item aset</div>
+      </div>
+
+      {showForm && (
+        <div className="card" style={{ marginBottom: 16, border: "1px solid rgba(56,189,248,0.3)" }}>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#38bdf8", marginBottom: 16 }}>Tambah Aset Baru</div>
+          {[["name", "Nama Aset", "text"], ["value", "Nilai (Rp)", "number"]].map(([k, lbl, t]) => (
+            <div key={k} style={{ marginBottom: 12 }}>
+              <label className="label">{lbl}</label>
+              <input type={t} className="input" value={form[k]} onChange={e => setForm(f => ({ ...f, [k]: e.target.value }))} placeholder={lbl} />
+            </div>
+          ))}
+          <div style={{ marginBottom: 12 }}>
+            <label className="label">Tanggal Perolehan</label>
+            <input type="date" className="input" value={form.date} onChange={e => setForm(f => ({ ...f, date: e.target.value }))} />
+          </div>
+          {[["condition", "Kondisi", ["Baik", "Rusak Ringan", "Rusak Berat"]], ["category", "Kategori", ["Elektronik", "Furnitur", "Kendaraan", "Tanah/Gedung", "Lainnya"]]].map(([k, lbl, opts]) => (
+            <div key={k} style={{ marginBottom: 12 }}>
+              <label className="label">{lbl}</label>
+              <select className="input" value={form[k]} onChange={e => setForm(f => ({ ...f, [k]: e.target.value }))}>
+                {opts.map(o => <option key={o}>{o}</option>)}
+              </select>
+            </div>
+          ))}
+          <div style={{ display: "flex", gap: 8 }}>
+            <button className="btn btn-primary" style={{ flex: 1 }} onClick={handleSave}>Simpan</button>
+            <button className="btn btn-ghost" style={{ flex: 1 }} onClick={() => setShowForm(false)}>Batal</button>
+          </div>
+        </div>
+      )}
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        {data.assets.map(a => (
+          <div key={a.id} className="card" style={{ padding: 14 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+              <div>
+                <div style={{ fontSize: 15, fontWeight: 700, color: "#f1f5f9" }}>{a.name}</div>
+                <div style={{ fontSize: 12, color: "#64748b", marginTop: 2 }}>{a.category} Â· {fmtDate(a.date)}</div>
+                <div className={`badge ${a.condition === "Baik" ? "badge-green" : "badge-red"}`} style={{ marginTop: 6 }}>{a.condition}</div>
+              </div>
+              <div style={{ textAlign: "right" }}>
+                <div style={{ fontSize: 16, fontWeight: 900, color: "#a855f7" }}>{fmt(a.value)}</div>
+                <button className="btn btn-danger" style={{ padding: "4px 8px", fontSize: 11, marginTop: 8 }} onClick={() => handleDelete(a.id)}>
+                  <Icon name="trash" size={12} />
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ===================== BUSINESS =====================
+function Business({ data, setData, showToast }) {
+  const [showForm, setShowForm] = useState(false);
+  const [form, setForm] = useState({ name: "", type: "Perdagangan", capital: "", income: "", expense: "", date: new Date().toISOString().slice(0, 10), status: "aktif" });
+
+  const handleSave = () => {
+    if (!form.name) return showToast("Nama usaha wajib diisi!", "error");
+    setData(d => ({ ...d, business: [...d.business, { ...form, id: "BU" + uid(), capital: Number(form.capital), income: Number(form.income), expense: Number(form.expense) }] }));
+    showToast("Usaha ditambahkan!"); setShowForm(false);
+    setForm({ name: "", type: "Perdagangan", capital: "", income: "", expense: "", date: new Date().toISOString().slice(0, 10), status: "aktif" });
+  };
+
+  const totalIncome = data.business.reduce((a, b) => a + b.income, 0);
+  const totalExpense = data.business.reduce((a, b) => a + b.expense, 0);
+  const totalProfit = totalIncome - totalExpense;
+
+  return (
+    <div style={{ padding: 16 }} className="fade-in">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div className="section-title" style={{ marginBottom: 0 }}><Icon name="business" size={20} color="#38bdf8" /> Usaha Koperasi</div>
+        <button className="btn btn-primary" style={{ padding: "8px 14px", fontSize: 13 }} onClick={() => setShowForm(!showForm)}>
+          <span style={{ display: "flex", alignItems: "center", gap: 6 }}><Icon name="plus" size={16} /> Tambah</span>
+        </button>
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 16 }}>
+        {[["Pemasukan", fmt(totalIncome), "#22c55e"], ["Pengeluaran", fmt(totalExpense), "#ef4444"], ["Laba Bersih", fmt(totalProfit), "#38bdf8"]].map(([l, v, c]) => (
+          <div key={l} className="stat-card" style={{ padding: 12 }}>
+            <div style={{ fontSize: 9, color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>{l}</div>
+            <div style={{ fontSize: 13, fontWeight: 900, color: c, marginTop: 4 }}>{v}</div>
+          </div>
+        ))}
+      </div>
+
+      {showForm && (
+        <div className="card" style={{ marginBottom: 16, border: "1px solid rgba(56,189,248,0.3)" }}>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#38bdf8", marginBottom: 16 }}>Tambah Usaha</div>
+          {[["name", "Nama Usaha", "text"], ["capital", "Modal (Rp)", "number"], ["income", "Pemasukan (Rp)", "number"], ["expense", "Pengeluaran (Rp)", "number"]].map(([k, lbl, t]) => (
+            <div key={k} style={{ marginBottom: 12 }}>
+              <label className="label">{lbl}</label>
+              <input type={t} className="input" value={form[k]} onChange={e => setForm(f => ({ ...f, [k]: e.target.value }))} placeholder={lbl} />
+            </div>
+          ))}
+          <div style={{ marginBottom: 12 }}>
+            <label className="label">Jenis Usaha</label>
+            <select className="input" value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))}>
+              {["Perdagangan", "Keuangan", "Jasa", "Produksi", "Pertanian"].map(o => <option key={o}>{o}</option>)}
+            </select>
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            <button className="btn btn-primary" style={{ flex: 1 }} onClick={handleSave}>Simpan</button>
+            <button className="btn btn-ghost" style={{ flex: 1 }} onClick={() => setShowForm(false)}>Batal</button>
+          </div>
+        </div>
+      )}
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        {data.business.map(b => {
+          const profit = b.income - b.expense;
+          return (
+            <div key={b.id} className="card">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
+                <div>
+                  <div style={{ fontSize: 15, fontWeight: 800, color: "#f1f5f9" }}>{b.name}</div>
+                  <div style={{ fontSize: 12, color: "#64748b" }}>{b.type} Â· {fmtDate(b.date)}</div>
+                  <div className={`badge ${b.status === "aktif" ? "badge-green" : "badge-red"}`} style={{ marginTop: 6 }}>{b.status}</div>
+                </div>
+                <div style={{ fontSize: 18, fontWeight: 900, color: profit >= 0 ? "#22c55e" : "#ef4444" }}>{fmt(profit)}</div>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, fontSize: 12 }}>
+                {[["Modal", b.capital, "#94a3b8"], ["Pemasukan", b.income, "#22c55e"], ["Pengeluaran", b.expense, "#ef4444"]].map(([k, v, c]) => (
+                  <div key={k} style={{ padding: "8px", background: "rgba(255,255,255,0.04)", borderRadius: 8, textAlign: "center" }}>
+                    <div style={{ color: "#64748b", fontSize: 10, fontWeight: 600 }}>{k}</div>
+                    <div style={{ color: c, fontWeight: 700, marginTop: 2 }}>{fmt(v)}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ===================== REPORTS =====================
+function Reports({ data, showToast }) {
+  const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
+
+  const totalSavings = data.savings.reduce((a, b) => a + b.amount, 0);
+  const totalLoans = data.loans.reduce((a, b) => a + b.amount, 0);
+  const totalAssets = data.assets.reduce((a, b) => a + b.value, 0);
+  const totalProfit = data.business.reduce((a, b) => a + b.income - b.expense, 0);
+  const totalSHU = data.loans.reduce((a, b) => a + (b.amount * b.interest / 100 * b.tenor / 12), 0) + totalProfit;
+
+  const shareWA = () => {
+    const text = encodeURIComponent(`*LAPORAN KEUANGAN KOPERASI KELUARGA RENCO*\n\nPeriode: ${month}\n\nðŸ’° Total Simpanan: ${fmt(totalSavings)}\nðŸ“¤ Total Pinjaman: ${fmt(totalLoans)}\nðŸ¢ Total Aset: ${fmt(totalAssets)}\nðŸ“ˆ Laba Usaha: ${fmt(totalProfit)}\nðŸ’Ž Estimasi SHU: ${fmt(totalSHU)}\n\n_Koperasi Keluarga Renco_`);
+    window.open(`https://wa.me/?text=${text}`, "_blank");
+  };
+
+  const shareGDrive = () => {
+    window.open("https://drive.google.com/drive/my-drive", "_blank");
+    showToast("Buka Google Drive untuk upload laporan!");
+  };
+
+  const printReport = () => {
+    const w = window.open("", "_blank");
+    w.document.write(`<html><head><title>Laporan Keuangan</title><style>
+      body{font-family:Arial,sans-serif;padding:24px;color:#333;}
+      h1{color:#0ea5e9;font-size:22px;} h2{color:#374151;font-size:16px;margin-top:24px;}
+      table{width:100%;border-collapse:collapse;margin-top:12px;}
+      th{background:#e0f2fe;padding:10px;text-align:left;font-size:13px;}
+      td{padding:10px;border-bottom:1px solid #e5e7eb;font-size:13px;}
+      .total{font-weight:bold;color:#0ea5e9;}
+      .footer{margin-top:40px;font-size:12px;color:#9ca3af;}
+    </style></head><body>
+      <h1>ðŸ¤ KOPERASI KELUARGA RENCO</h1>
+      <p>Laporan Keuangan Periode: ${month}</p>
+      <h2>Ringkasan Keuangan</h2>
+      <table><tr><th>Keterangan</th><th>Jumlah</th></tr>
+        <tr><td>Total Simpanan</td><td>${fmt(totalSavings)}</td></tr>
+        <tr><td>Total Pinjaman</td><td>${fmt(totalLoans)}</td></tr>
+        <tr><td>Total Aset</td><td>${fmt(totalAssets)}</td></tr>
+        <tr><td>Laba Usaha</td><td>${fmt(totalProfit)}</td></tr>
+        <tr><td class="total">Estimasi SHU</td><td class="total">${fmt(totalSHU)}</td></tr>
+      </table>
+      <h2>Data Anggota</h2>
+      <table><tr><th>ID</th><th>Nama</th><th>Simpanan</th><th>Pinjaman</th></tr>
+        ${data.members.map(m => {
+          const ms = data.savings.filter(s => s.memberId === m.id).reduce((a, b) => a + b.amount, 0);
+          const ml = data.loans.filter(l => l.memberId === m.id).reduce((a, b) => a + b.amount, 0);
+          return `<tr><td>${m.id}</td><td>${m.name}</td><td>${fmt(ms)}</td><td>${fmt(ml)}</td></tr>`;
+        }).join("")}
+      </table>
+      <div class="footer">Dicetak pada: ${new Date().toLocaleDateString("id-ID", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })}</div>
+      <script>window.onload=()=>{window.print();}</script>
+    </body></html>`);
+  };
+
+  return (
+    <div style={{ padding: 16 }} className="fade-in">
+      <div className="section-title"><Icon name="report" size={20} color="#38bdf8" /> Laporan Keuangan</div>
+
+      <div style={{ marginBottom: 16 }}>
+        <label className="label">Periode Laporan</label>
+        <input type="month" className="input" value={month} onChange={e => setMonth(e.target.value)} />
+      </div>
+
+      <div className="card" style={{ marginBottom: 16, background: "linear-gradient(135deg,#0c1a3a,#1a1040)" }}>
+        <div style={{ fontSize: 13, color: "#94a3b8", marginBottom: 12, fontWeight: 700 }}>RINGKASAN KEUANGAN</div>
+        {[["ðŸ’° Total Simpanan", totalSavings, "#22c55e"], ["ðŸ“¤ Total Pinjaman", totalLoans, "#f97316"], ["ðŸ¢ Total Aset", totalAssets, "#a855f7"], ["ðŸ“ˆ Laba Usaha", totalProfit, "#38bdf8"], ["ðŸ’Ž Estimasi SHU", totalSHU, "#eab308"]].map(([k, v, c]) => (
+          <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+            <span style={{ fontSize: 13, color: "#94a3b8" }}>{k}</span>
+            <span style={{ fontSize: 15, fontWeight: 900, color: c }}>{fmt(v)}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Per-Member Report */}
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div style={{ fontSize: 14, fontWeight: 800, color: "#f1f5f9", marginBottom: 12 }}>Laporan Per Anggota</div>
+        {data.members.map(m => {
+          const ms = data.savings.filter(s => s.memberId === m.id).reduce((a, b) => a + b.amount, 0);
+          const ml = data.loans.filter(l => l.memberId === m.id).reduce((a, b) => a + b.amount, 0);
+          return (
+            <div key={m.id} style={{ padding: "12px 0", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                  <div className="avatar" style={{ width: 36, height: 36, fontSize: 14 }}>{m.name.charAt(0)}</div>
+                  <div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: "#f1f5f9" }}>{m.name}</div>
+                    <div style={{ fontSize: 11, color: "#64748b" }}>{m.id}</div>
+                  </div>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ fontSize: 12, color: "#22c55e", fontWeight: 700 }}>+{fmt(ms)}</div>
+                  <div style={{ fontSize: 12, color: "#f97316", fontWeight: 700 }}>-{fmt(ml)}</div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Actions */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <button className="btn btn-primary" style={{ width: "100%", padding: 14 }} onClick={printReport}>
+          <span style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center" }}><Icon name="download" size={18} /> Cetak / Download PDF</span>
+        </button>
+        <button className="btn btn-success" style={{ width: "100%", padding: 14 }} onClick={shareWA}>
+          <span style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center" }}><Icon name="whatsapp" size={18} color="white" /> Bagikan via WhatsApp</span>
+        </button>
+        <button className="btn" style={{ width: "100%", padding: 14, background: "linear-gradient(135deg,#1a73e8,#0d47a1)", color: "white", fontWeight: 700 }} onClick={shareGDrive}>
+          <span style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center" }}><Icon name="gdrive" size={18} color="white" /> Simpan ke Google Drive</span>
+        </button>
+        <button className="btn btn-ghost" style={{ width: "100%", padding: 14 }} onClick={() => showToast("Fitur berbagi media sosial akan segera hadir!")}>
+          <span style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center" }}><Icon name="share" size={18} /> Bagikan ke Media Sosial</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ===================== FORUM =====================
+function Forum({ data, setData, showToast }) {
+  const [showForm, setShowForm] = useState(false);
+  const [form, setForm] = useState({ author: "KK001", title: "", content: "" });
+  const [selectedPost, setSelectedPost] = useState(null);
+  const [replyText, setReplyText] = useState("");
+
+  const handlePost = () => {
+    if (!form.title || !form.content) return showToast("Lengkapi semua field!", "error");
+    setData(d => ({ ...d, forum: [{ id: "FO" + uid(), ...form, date: new Date().toISOString().slice(0, 10), replies: [] }, ...d.forum] }));
+    showToast("Topik berhasil diposting!"); setShowForm(false); setForm({ author: "KK001", title: "", content: "" });
+  };
+
+  const handleReply = (postId) => {
+    if (!replyText.trim()) return;
+    setData(d => ({ ...d, forum: d.forum.map(p => p.id !== postId ? p : { ...p, replies: [...p.replies, { author: "KK001", content: replyText, date: new Date().toISOString().slice(0, 10) }] }) }));
+    setReplyText(""); showToast("Balasan dikirim!");
+  };
+
+  if (selectedPost) {
+    const post = data.forum.find(p => p.id === selectedPost);
+    if (!post) { setSelectedPost(null); return null; }
+    const author = data.members.find(m => m.id === post.author);
+    return (
+      <div style={{ padding: 16 }} className="fade-in">
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+          <button className="btn btn-ghost" style={{ padding: 8 }} onClick={() => setSelectedPost(null)}><Icon name="back" size={20} /></button>
+          <div style={{ flex: 1, fontSize: 16, fontWeight: 800, color: "#f1f5f9" }}>Diskusi</div>
+        </div>
+        <div className="card" style={{ marginBottom: 16 }}>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#f1f5f9", marginBottom: 8 }}>{post.title}</div>
+          <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 12 }}>
+            <div className="avatar" style={{ width: 28, height: 28, fontSize: 12 }}>{author?.name?.charAt(0)}</div>
+            <span style={{ fontSize: 12, color: "#64748b" }}>{author?.name} Â· {fmtDate(post.date)}</span>
+          </div>
+          <div style={{ fontSize: 14, color: "#cbd5e1", lineHeight: 1.6 }}>{post.content}</div>
+        </div>
+
+        <div style={{ fontSize: 14, fontWeight: 700, color: "#94a3b8", marginBottom: 12 }}>{post.replies.length} Balasan</div>
+        {post.replies.map((r, i) => {
+          const ra = data.members.find(m => m.id === r.author);
+          return (
+            <div key={i} className="card" style={{ marginBottom: 10, marginLeft: 16 }}>
+              <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}>
+                <div className="avatar" style={{ width: 26, height: 26, fontSize: 11 }}>{ra?.name?.charAt(0)}</div>
+                <span style={{ fontSize: 12, color: "#64748b" }}>{ra?.name} Â· {fmtDate(r.date)}</span>
+              </div>
+              <div style={{ fontSize: 13, color: "#cbd5e1" }}>{r.content}</div>
+            </div>
+          );
+        })}
+
+        <div className="card" style={{ marginTop: 16 }}>
+          <label className="label">Tulis Balasan</label>
+          <textarea className="input" rows="3" style={{ resize: "none", marginBottom: 10 }} placeholder="Tulis balasan..." value={replyText} onChange={e => setReplyText(e.target.value)} />
+          <button className="btn btn-primary" style={{ width: "100%" }} onClick={() => handleReply(post.id)}>Kirim Balasan</button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ padding: 16 }} className="fade-in">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div className="section-title" style={{ marginBottom: 0 }}><Icon name="forum" size={20} color="#38bdf8" /> Forum Diskusi</div>
+        <button className="btn btn-primary" style={{ padding: "8px 14px", fontSize: 13 }} onClick={() => setShowForm(!showForm)}>
+          <span style={{ display: "flex", alignItems: "center", gap: 6 }}><Icon name="plus" size={16} /> Buat Topik</span>
+        </button>
+      </div>
+
+      {showForm && (
+        <div className="card" style={{ marginBottom: 16, border: "1px solid rgba(56,189,248,0.3)" }}>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#38bdf8", marginBottom: 16 }}>Buat Topik Diskusi</div>
+          <div style={{ marginBottom: 12 }}>
+            <label className="label">Dikirim sebagai</label>
+            <select className="input" value={form.author} onChange={e => setForm(f => ({ ...f, author: e.target.value }))}>
+              {data.members.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+            </select>
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <label className="label">Judul Topik</label>
+            <input className="input" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} placeholder="Judul diskusi..." />
+          </div>
+          <div style={{ marginBottom: 16 }}>
+            <label className="label">Isi Diskusi</label>
+            <textarea className="input" rows="4" style={{ resize: "none" }} value={form.content} onChange={e => setForm(f => ({ ...f, content: e.target.value }))} placeholder="Tulis diskusi Anda..." />
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            <button className="btn btn-primary" style={{ flex: 1 }} onClick={handlePost}>Posting</button>
+            <button className="btn btn-ghost" style={{ flex: 1 }} onClick={() => setShowForm(false)}>Batal</button>
+          </div>
+        </div>
+      )}
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        {data.forum.map(post => {
+          const author = data.members.find(m => m.id === post.author);
+          return (
+            <div key={post.id} className="card" style={{ cursor: "pointer" }} onClick={() => setSelectedPost(post.id)}>
+              <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
+                <div className="avatar" style={{ width: 40, height: 40, fontSize: 16 }}>{author?.name?.charAt(0)}</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: "#f1f5f9" }}>{post.title}</div>
+                  <div style={{ fontSize: 12, color: "#64748b", marginBottom: 8 }}>{author?.name} Â· {fmtDate(post.date)}</div>
+                  <div style={{ fontSize: 13, color: "#94a3b8", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{post.content}</div>
+                  <div className="badge badge-blue" style={{ marginTop: 8 }}>{post.replies.length} balasan</div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ===================== GAME =====================
+function Game({ data, showToast }) {
+  const [mode, setMode] = useState(null); // null | "spinner" | "slot" | "quiz"
+  const [spinning, setSpinning] = useState(false);
+  const [winner, setWinner] = useState(null);
+  const [slots, setSlots] = useState(["ðŸŽ°", "ðŸŽ°", "ðŸŽ°"]);
+  const [slotResult, setSlotResult] = useState(null);
+  const [quizQ, setQuizQ] = useState(0);
+  const [quizScore, setQuizScore] = useState(0);
+  const [quizDone, setQuizDone] = useState(false);
+  const [spinVal, setSpinVal] = useState(0);
+
+  const emojis = ["ðŸŽ", "ðŸŠ", "ðŸ‹", "ðŸ‡", "â­", "ðŸ’Ž", "7ï¸âƒ£", "ðŸŽ¯"];
+  const prizes = { "ðŸ’ŽðŸ’ŽðŸ’Ž": "Hadiah Grand Prize!", "7ï¸âƒ£7ï¸âƒ£7ï¸âƒ£": "Jackpot!", "â­â­â­": "Bonus Besar!", same: "Menang!", diff: "Coba lagi!" };
+
+  const spinSlot = () => {
+    setSlotResult(null);
+    let count = 0;
+    const iv = setInterval(() => {
+      setSlots([emojis[Math.floor(Math.random() * emojis.length)], emojis[Math.floor(Math.random() * emojis.length)], emojis[Math.floor(Math.random() * emojis.length)]]);
+      count++;
+      if (count > 20) {
+        clearInterval(iv);
+        const final = [emojis[Math.floor(Math.random() * emojis.length)], emojis[Math.floor(Math.random() * emojis.length)], emojis[Math.floor(Math.random() * emojis.length)]];
+        setSlots(final);
+        const key = final.join("");
+        setSlotResult(prizes[key] || (final[0] === final[1] && final[1] === final[2] ? prizes.same : prizes.diff));
+      }
+    }, 80);
+  };
+
+  const spinWheel = () => {
+    setSpinning(true); setWinner(null);
+    let speed = 40, angle = 0, count = 0, maxSpin = 150 + Math.random() * 80, decel = 0.97;
+    const animate = () => {
+      angle += speed; speed *= decel; count++;
+      setSpinVal(angle % 360);
+      if (count >= maxSpin) {
+        const w = data.members[Math.floor(Math.random() * data.members.length)];
+        setWinner(w); setSpinning(false);
+      } else requestAnimationFrame(animate);
+    };
+    requestAnimationFrame(animate);
+  };
+
+  const quizData = [
+    { q: "Apa kepanjangan SHU dalam koperasi?", opts: ["Sisa Hasil Usaha", "Simpan Hutang Utang", "Sisa Harta Usaha", "Simpanan Hasil Uang"], ans: 0 },
+    { q: "Simpanan yang dibayar sekali saat bergabung koperasi disebut?", opts: ["Simpanan Wajib", "Simpanan Pokok", "Simpanan Sukarela", "Simpanan Khusus"], ans: 1 },
+    { q: "Manfaat utama bergabung koperasi adalah?", opts: ["Hanya keuntungan pribadi", "Gotong royong & kesejahteraan bersama", "Investasi saham", "Pinjaman bank"], ans: 1 },
+    { q: "Koperasi berprinsip pada?", opts: ["Kapitalisme", "Demokrasi ekonomi", "Oligarki", "Monopoli"], ans: 1 },
+    { q: "Siapa yang berhak mendapat SHU?", opts: ["Hanya ketua", "Hanya pengurus", "Semua anggota aktif", "Pemerintah"], ans: 2 },
+  ];
+
+  if (!mode) {
+    return (
+      <div style={{ padding: 16 }} className="fade-in">
+        <div className="section-title"><Icon name="game" size={20} color="#38bdf8" /> Mini Game</div>
+        <div style={{ color: "#64748b", fontSize: 13, marginBottom: 20 }}>Game seru untuk anggota koperasi! Pilih permainan:</div>
+        {[
+          { id: "spinner", label: "ðŸŽ¡ Roda Keberuntungan", desc: "Putar roda untuk pilih pemenang acak", color: "#0ea5e9" },
+          { id: "slot", label: "ðŸŽ° Mesin Slot", desc: "Coba keberuntunganmu di mesin slot!", color: "#a855f7" },
+          { id: "quiz", label: "ðŸ§  Kuis Koperasi", desc: "Uji pengetahuan tentang koperasi", color: "#22c55e" },
+        ].map(g => (
+          <div key={g.id} className="card" style={{ marginBottom: 12, cursor: "pointer", border: `1px solid ${g.color}30` }} onClick={() => { setMode(g.id); setQuizQ(0); setQuizScore(0); setQuizDone(false); setWinner(null); setSlotResult(null); }}>
+            <div style={{ fontSize: 20, fontWeight: 900, color: g.color }}>{g.label}</div>
+            <div style={{ fontSize: 13, color: "#94a3b8", marginTop: 4 }}>{g.desc}</div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (mode === "spinner") {
+    const segSize = 360 / data.members.length;
+    const segColors = ["#0ea5e9", "#6366f1", "#a855f7", "#ec4899", "#f97316", "#22c55e", "#eab308"];
+    return (
+      <div style={{ padding: 16 }} className="fade-in">
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+          <button className="btn btn-ghost" style={{ padding: 8 }} onClick={() => setMode(null)}><Icon name="back" size={20} /></button>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#f1f5f9" }}>ðŸŽ¡ Roda Keberuntungan</div>
+        </div>
+        <div style={{ textAlign: "center" }}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 20, position: "relative" }}>
+            <div style={{ position: "relative", width: 260, height: 260 }}>
+              <svg width={260} height={260} style={{ transform: `rotate(${spinVal}deg)`, transition: spinning ? "none" : "transform 0.5s ease" }}>
+                {data.members.map((m, i) => {
+                  const startA = i * segSize, endA = (i + 1) * segSize;
+                  const s = (startA * Math.PI) / 180, e = (endA * Math.PI) / 180;
+                  const cx = 130, cy = 130, r = 120;
+                  const x1 = cx + r * Math.cos(s - Math.PI / 2), y1 = cy + r * Math.sin(s - Math.PI / 2);
+                  const x2 = cx + r * Math.cos(e - Math.PI / 2), y2 = cy + r * Math.sin(e - Math.PI / 2);
+                  const mid = ((startA + endA) / 2 * Math.PI) / 180;
+                  const tx = cx + 80 * Math.cos(mid - Math.PI / 2), ty = cy + 80 * Math.sin(mid - Math.PI / 2);
+                  return (
+                    <g key={m.id}>
+                      <path d={`M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`} fill={segColors[i % segColors.length]} stroke="#0f172a" strokeWidth="2" />
+                      <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize="11" fontWeight="bold" transform={`rotate(${(startA + endA) / 2}, ${tx}, ${ty})`}>{m.name.split(" ")[0]}</text>
+                    </g>
+                  );
+                })}
+                <circle cx={130} cy={130} r={24} fill="#0f172a" stroke="#38bdf8" strokeWidth="3" />
+                <text x="130" y="130" textAnchor="middle" dominantBaseline="middle" fill="#38bdf8" fontSize="18">ðŸŽ¯</text>
+              </svg>
+              <div style={{ position: "absolute", top: -12, left: "50%", transform: "translateX(-50%)", fontSize: 28, filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.5))" }}>â–¼</div>
+            </div>
+          </div>
+          {winner && (
+            <div className="fade-in" style={{ background: "linear-gradient(135deg,rgba(34,197,94,0.2),rgba(22,163,74,0.1))", border: "1px solid rgba(34,197,94,0.4)", borderRadius: 16, padding: 20, marginBottom: 20 }}>
+              <div style={{ fontSize: 40 }}>ðŸŽ‰</div>
+              <div style={{ fontSize: 22, fontWeight: 900, color: "#22c55e", marginTop: 8 }}>{winner.name}</div>
+              <div style={{ fontSize: 14, color: "#94a3b8" }}>Pemenang Terpilih!</div>
+            </div>
+          )}
+          <button className="btn btn-primary" style={{ width: "100%", padding: "16px", fontSize: 18 }} onClick={spinWheel} disabled={spinning}>
+            {spinning ? "ðŸŽ° Berputar..." : "ðŸŽ¡ PUTAR!"}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === "slot") {
+    return (
+      <div style={{ padding: 16 }} className="fade-in">
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
+          <button className="btn btn-ghost" style={{ padding: 8 }} onClick={() => setMode(null)}><Icon name="back" size={20} /></button>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#f1f5f9" }}>ðŸŽ° Mesin Slot</div>
+        </div>
+        <div style={{ textAlign: "center" }}>
+          <div style={{ background: "linear-gradient(135deg,#1e293b,#0c1a3a)", border: "3px solid #eab308", borderRadius: 20, padding: 30, marginBottom: 24, display: "inline-block", width: "100%" }}>
+            <div style={{ display: "flex", gap: 12, justifyContent: "center", fontSize: 52, marginBottom: 16 }}>
+              {slots.map((s, i) => (
+                <div key={i} style={{ width: 80, height: 80, background: "#0f172a", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", border: "2px solid rgba(234,179,8,0.4)", lineHeight: 1 }}>{s}</div>
+              ))}
+            </div>
+            {slotResult && (
+              <div className="fade-in" style={{ fontSize: 16, fontWeight: 900, color: slotResult.includes("lagi") ? "#ef4444" : "#22c55e", padding: "10px 20px", background: slotResult.includes("lagi") ? "rgba(239,68,68,0.1)" : "rgba(34,197,94,0.1)", borderRadius: 10 }}>
+                {slotResult}
+              </div>
+            )}
+          </div>
+          <button className="btn btn-primary" style={{ width: "100%", padding: "16px", fontSize: 18 }} onClick={spinSlot}>ðŸŽ° PUTAR SLOT!</button>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === "quiz") {
+    if (quizDone) return (
+      <div style={{ padding: 16, textAlign: "center" }} className="fade-in">
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
+          <button className="btn btn-ghost" style={{ padding: 8 }} onClick={() => setMode(null)}><Icon name="back" size={20} /></button>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#f1f5f9" }}>Hasil Kuis</div>
+        </div>
+        <div style={{ fontSize: 60, marginBottom: 16 }}>{quizScore >= 4 ? "ðŸ†" : quizScore >= 2 ? "ðŸ‘" : "ðŸ“š"}</div>
+        <div style={{ fontSize: 24, fontWeight: 900, color: "#38bdf8", marginBottom: 8 }}>{quizScore}/{quizData.length}</div>
+        <div style={{ color: "#94a3b8", marginBottom: 24 }}>{quizScore >= 4 ? "Luar biasa! Kamu ahli koperasi!" : quizScore >= 2 ? "Bagus! Terus belajar!" : "Pelajari lagi tentang koperasi ya!"}</div>
+        <button className="btn btn-primary" style={{ width: "100%" }} onClick={() => { setQuizQ(0); setQuizScore(0); setQuizDone(false); }}>Main Lagi</button>
+      </div>
+    );
+
+    const q = quizData[quizQ];
+    return (
+      <div style={{ padding: 16 }} className="fade-in">
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
+          <button className="btn btn-ghost" style={{ padding: 8 }} onClick={() => setMode(null)}><Icon name="back" size={20} /></button>
+          <div style={{ flex: 1, fontSize: 16, fontWeight: 800, color: "#f1f5f9" }}>ðŸ§  Kuis Koperasi</div>
+          <div className="badge badge-blue">{quizQ + 1}/{quizData.length}</div>
+        </div>
+        <div style={{ marginBottom: 8 }}>
+          <div className="progress-bar"><div className="progress-fill" style={{ width: `${((quizQ + 1) / quizData.length) * 100}%` }} /></div>
+        </div>
+        <div className="card" style={{ marginBottom: 20, minHeight: 80 }}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: "#f1f5f9", lineHeight: 1.6 }}>{q.q}</div>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {q.opts.map((opt, i) => (
+            <button key={i} className="btn btn-ghost" style={{ padding: "14px 16px", textAlign: "left", fontSize: 14, fontWeight: 600 }}
+              onClick={() => { if (i === q.ans) setQuizScore(s => s + 1); if (quizQ < quizData.length - 1) setQuizQ(q => q + 1); else setQuizDone(true); }}>
+              <span style={{ color: "#38bdf8", fontWeight: 900, marginRight: 10 }}>{String.fromCharCode(65 + i)}.</span>{opt}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+}
